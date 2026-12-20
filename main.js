@@ -44,6 +44,6 @@ ipcMain.handle('open-tool', async (_, key) => {
   if (tools[key]) require('child_process').spawn(tools[key], [], { detached: true, stdio: 'ignore', shell: false }).unref();
 });
 ipcMain.handle('open-folder', async (_, key) => {
-  if (key === 'startup') await shell.openPath(app.getPath('appData') + '\\\\Microsoft\\\\Windows\\\\Start Menu\\\\Programs\\\\Startup');
+  if (key === 'startup') await shell.openPath(path.join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup'));
   if (key === 'downloads') await shell.openPath(app.getPath('downloads'));
 });
